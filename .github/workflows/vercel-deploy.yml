@@ -47,6 +47,14 @@ on:
         description: Newline-separated KEY=VALUE pairs exported before the build. Non-secret only.
         type: string
         default: ""
+      post-build-command:
+        description: |
+          Command run after `vercel build` and before `vercel deploy`, in the
+          working directory, on the prebuilt output under `.vercel/output`.
+          Skipped if empty. Use it for steps that must change the exact files
+          that get deployed, e.g. injecting and uploading sourcemaps.
+        type: string
+        default: ""
       github-environment:
         description: GitHub environment for the deploy job. Defaults to the value of 'environment'.
         type: string
@@ -75,6 +83,15 @@ on:
         required: false
       HEROUI_AUTH_TOKEN:
         description: HeroUI Pro install-time token, read by the @heroui-pro/react postinstall script
+        required: false
+      POSTHOG_CLI_HOST:
+        description: PostHog host for posthog-cli, exposed to the post-build command only
+        required: false
+      POSTHOG_CLI_ENV_ID:
+        description: PostHog project ID for posthog-cli, exposed to the post-build command only
+        required: false
+      POSTHOG_CLI_TOKEN:
+        description: PostHog personal API key for posthog-cli, exposed to the post-build command only
         required: false
     outputs:
       deployment-url:
@@ -187,6 +204,16 @@ jobs:
       # environment's vars (e.g. staging) never make it into the build.
       - name: Build
         run: vercel build ${{ steps.target.outputs.flag }} --token="$VERCEL_TOKEN"
+
+      # Runs on the prebuilt output, so whatever it changes is what ships.
+      # The PostHog CLI credentials are scoped to this step alone.
+      - name: Post-build
+        if: ${{ inputs.post-build-command != '' }}
+        env:
+          POSTHOG_CLI_HOST: ${{ secrets.POSTHOG_CLI_HOST }}
+          POSTHOG_CLI_ENV_ID: ${{ secrets.POSTHOG_CLI_ENV_ID }}
+          POSTHOG_CLI_TOKEN: ${{ secrets.POSTHOG_CLI_TOKEN }}
+        run: ${{ inputs.post-build-command }}
 
       - name: Deploy
         id: deploy

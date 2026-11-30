@@ -213,6 +213,7 @@ callers, including a monorepo variant.
 | `vercel-cli-version` | string | `latest` | Vercel CLI version to install |
 | `deploy-args` | string | `''` | Extra args appended to `vercel deploy` |
 | `extra-env` | string | `''` | Newline-separated `KEY=VALUE` pairs exported before build (non-secret only) |
+| `post-build-command` | string | `''` | Command run between `vercel build` and `vercel deploy`, on `.vercel/output`; skipped if empty |
 | `github-environment` | string | `''` | GitHub environment for the deploy job; defaults to `environment` |
 
 #### Secrets
@@ -222,6 +223,9 @@ callers, including a monorepo variant.
 | `VERCEL_TOKEN` | Vercel access token (required) |
 | `VERCEL_ORG_ID` | Vercel organization (team) ID |
 | `VERCEL_PROJECT_ID` | Vercel project ID |
+| `POSTHOG_CLI_HOST` | PostHog host for `posthog-cli`; post-build step only |
+| `POSTHOG_CLI_ENV_ID` | PostHog project ID for `posthog-cli`; post-build step only |
+| `POSTHOG_CLI_TOKEN` | PostHog personal API key for `posthog-cli`; post-build step only |
 
 #### Outputs
 
@@ -240,6 +244,8 @@ callers, including a monorepo variant.
 | `node-version` | string | `24` | Node.js version |
 | `install-command` | string | `pnpm install --frozen-lockfile` | Skipped if empty |
 | `deploy-args` | string | `''` | Extra args appended to `vercel deploy` |
+| `extra-env` | string | `''` | Newline-separated `KEY=VALUE` pairs exported before build (non-secret only) |
+| `post-build-command` | string | `''` | Command run between `vercel build` and `vercel deploy`, on `.vercel/output`; skipped if empty |
 | `github-environment` | string | `production` | GitHub environment for the production deploy job |
 
 #### Secrets
@@ -249,6 +255,9 @@ callers, including a monorepo variant.
 | `VERCEL_TOKEN` | Vercel access token (required) |
 | `VERCEL_ORG_ID` | Vercel organization (team) ID |
 | `VERCEL_PROJECT_ID` | Vercel project ID |
+| `POSTHOG_CLI_HOST` | PostHog host for `posthog-cli`; post-build step only |
+| `POSTHOG_CLI_ENV_ID` | PostHog project ID for `posthog-cli`; post-build step only |
+| `POSTHOG_CLI_TOKEN` | PostHog personal API key for `posthog-cli`; post-build step only |
 
 #### Outputs
 

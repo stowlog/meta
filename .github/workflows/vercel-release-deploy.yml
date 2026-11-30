@@ -28,6 +28,14 @@ on:
       deploy-args:
         type: string
         default: ""
+      extra-env:
+        description: Newline-separated KEY=VALUE pairs exported before the build. Non-secret only.
+        type: string
+        default: ""
+      post-build-command:
+        description: Command run after `vercel build` and before `vercel deploy`. Skipped if empty.
+        type: string
+        default: ""
       github-environment:
         description: GitHub environment for the production deploy job
         type: string
@@ -44,6 +52,12 @@ on:
       VERCEL_PROJECT_ID:
         required: false
       HEROUI_AUTH_TOKEN:
+        required: false
+      POSTHOG_CLI_HOST:
+        required: false
+      POSTHOG_CLI_ENV_ID:
+        required: false
+      POSTHOG_CLI_TOKEN:
         required: false
     outputs:
       deployment-url:
@@ -66,5 +80,7 @@ jobs:
       vercel-cli-version: ${{ inputs.vercel-cli-version }}
       cache-node-modules: ${{ inputs.cache-node-modules }}
       deploy-args: ${{ inputs.deploy-args }}
+      extra-env: ${{ inputs.extra-env }}
+      post-build-command: ${{ inputs.post-build-command }}
       github-environment: ${{ inputs.github-environment }}
       production-url: ${{ inputs.production-url }}
